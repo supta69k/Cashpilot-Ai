@@ -31,12 +31,29 @@ const BANDS = [
 
 /** Desktop band geometry as % of the 1064×288 band, reused on phones. */
 const MOBILE_GRID = GRID_LINES.map((x) => ((x - 32) / 1064) * 100)
-const MOBILE_BANDS = BANDS.map((b, i) => ({
-  label: b.label,
-  x: i === BANDS.length - 1 ? 99 : ((b.left - 32) / 1064) * 100,
-  // Markers sit just above the band's top edge.
-  y: ((b.top - 217) / 288) * 100 - 8,
-}))
+/** Top edge of funnel.svg: cubic (0,0) (219.273,69.699) (741,105.5) (1064,95). Returns y at x. */
+function bandTopY(x: number) {
+  const p = [0, 219.273, 741, 1064]
+  const q = [0, 69.699, 105.5, 95]
+  const at = (v: number[], t: number) =>
+    (1 - t) ** 3 * v[0] + 3 * (1 - t) ** 2 * t * v[1] + 3 * (1 - t) * t ** 2 * v[2] + t ** 3 * v[3]
+  let lo = 0
+  let hi = 1
+  for (let k = 0; k < 30; k++) {
+    const mid = (lo + hi) / 2
+    if (at(p, mid) < x) lo = mid
+    else hi = mid
+  }
+  return at(q, lo)
+}
+
+const MOBILE_BANDS = BANDS.map((b, i) => {
+  const last = i === BANDS.length - 1
+  const x = last ? 1053 : b.left - 32
+  // The edge rises to the left, so clear it at the label's left end.
+  const edgeX = last ? x - 30 : x
+  return { label: b.label, x: (x / 1064) * 100, y: (bandTopY(edgeX) / 288) * 100 }
+})
 
 /** "Cash-flow Funnel Analytics" — Figma 14:8198 at page (108,4204), 1224×787. */
 export default function Funnel() {
@@ -244,7 +261,7 @@ export default function Funnel() {
               {MOBILE_BANDS.map((band, i) => (
                 <span
                   key={band.label}
-                  className={`absolute font-inter text-[12px] font-medium leading-none text-[#7a7b8f] sm:text-[14px] ${
+                  className={`absolute z-10 -translate-y-[calc(100%+4px)] rounded-[3px] bg-[#f7f6f4] px-[3px] py-[2px] font-inter text-[12px] font-medium leading-none text-[#7a7b8f] sm:text-[14px] ${
                     i === MOBILE_BANDS.length - 1 ? '-translate-x-full' : ''
                   }`}
                   style={{ left: `${band.x}%`, top: `${band.y}%` }}
