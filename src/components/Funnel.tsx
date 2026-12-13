@@ -29,6 +29,15 @@ const BANDS = [
   { label: '0%', left: 1073, top: 284 },
 ]
 
+/** Desktop band geometry as % of the 1064×288 band, reused on phones. */
+const MOBILE_GRID = GRID_LINES.map((x) => ((x - 32) / 1064) * 100)
+const MOBILE_BANDS = BANDS.map((b, i) => ({
+  label: b.label,
+  x: i === BANDS.length - 1 ? 99 : ((b.left - 32) / 1064) * 100,
+  // Markers sit just above the band's top edge.
+  y: ((b.top - 217) / 288) * 100 - 8,
+}))
+
 /** "Cash-flow Funnel Analytics" — Figma 14:8198 at page (108,4204), 1224×787. */
 export default function Funnel() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -204,7 +213,7 @@ export default function Funnel() {
             <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-5 sm:gap-x-6 sm:gap-y-6">
               {STATS.map((stat) => (
                 <div key={stat.label} data-mobile-stat className="min-w-0">
-                  <p className="truncate font-satoshi text-[10.5px] leading-[1.4] tracking-[-0.2px] text-[#7a7b8f] sm:text-[13px]">
+                  <p className="font-satoshi text-[12px] leading-[1.3] tracking-[-0.2px] text-[#7a7b8f] sm:text-[13px]">
                     {stat.label}
                   </p>
                   <p className="mt-1 font-recoleta text-[19px] font-medium leading-[1.2] tracking-[-0.8px] text-[#333] min-[375px]:text-[22px] sm:text-[28px]">
@@ -213,15 +222,37 @@ export default function Funnel() {
                 </div>
               ))}
             </div>
-            <img
-              data-mobile-band
-              src={funnelBand}
-              alt=""
-              width={1064}
-              height={288}
-              decoding="async"
-              className="mt-6 h-auto w-full will-change-[clip-path]"
-            />
+            {/* Same band as desktop, with its column lines and % markers, kept light. */}
+            <div className="relative mt-9 w-full">
+              {MOBILE_GRID.map((x) => (
+                <div
+                  key={x}
+                  aria-hidden
+                  className="absolute -top-6 bottom-0 w-px bg-[#52525a] opacity-15"
+                  style={{ left: `${x}%` }}
+                />
+              ))}
+              <img
+                data-mobile-band
+                src={funnelBand}
+                alt=""
+                width={1064}
+                height={288}
+                decoding="async"
+                className="relative block h-auto w-full will-change-[clip-path]"
+              />
+              {MOBILE_BANDS.map((band, i) => (
+                <span
+                  key={band.label}
+                  className={`absolute font-inter text-[12px] font-medium leading-none text-[#7a7b8f] sm:text-[14px] ${
+                    i === MOBILE_BANDS.length - 1 ? '-translate-x-full' : ''
+                  }`}
+                  style={{ left: `${band.x}%`, top: `${band.y}%` }}
+                >
+                  {band.label}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Desktop Chart panel (>= 1024px) — Figma 14:8203 at card (48,265), 1128×524.
