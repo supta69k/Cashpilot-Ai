@@ -220,11 +220,15 @@ export function RoutineCardOne() {
       {/* Revenue Overtime floating card — Figma 14:8140 */}
       <div className="absolute left-[691.07px] top-[420.24px] h-[182.789px] w-[234.749px] -translate-x-1/2 -translate-y-1/2 rotate-[6.58deg] overflow-hidden rounded-[8.011px] bg-white shadow-[0px_3.711px_18.557px_0px_rgba(0,0,0,0.08)]">
         <div className="absolute left-[19.45px] top-[14.85px] flex flex-col leading-[1.7]">
-          <p className="w-[196.83px] font-satoshi text-[11.444px] font-bold text-[#0f0f0f]">
-            Revenue Overtime
+          <p className="relative h-[19.45px] w-[196.83px]">
+            <span className="mini absolute left-0 top-0 whitespace-nowrap font-satoshi [--fs:11.444px] font-bold leading-[1.7] text-[#0f0f0f]">
+              Revenue Overtime
+            </span>
           </p>
-          <p className="w-[196.83px] font-satoshi text-[9.155px] tracking-[-0.2861px] text-[#4c4a54] opacity-70">
-            Make your database provisioning cloud
+          <p className="relative h-[15.56px] w-[196.83px]">
+            <span className="mini absolute left-0 top-0 whitespace-nowrap font-satoshi [--fs:9.155px] leading-[1.7] tracking-[-1.144px] text-[#4c4a54] opacity-70">
+              Make your database provisioning cloud
+            </span>
           </p>
         </div>
 
@@ -243,8 +247,10 @@ export function RoutineCardOne() {
           />
           <div className="absolute left-0 top-[88.12px] flex gap-[20.026px] text-center font-satoshi text-[8.011px] leading-[1.7] tracking-[-0.3204px] text-[#4c4a54]">
             {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((month) => (
-              <p key={month} className="h-[10.871px] w-[16.021px]">
-                {month}
+              <p key={month} className="relative h-[10.871px] w-[16.021px]">
+                <span className="mini absolute left-0 top-0 whitespace-nowrap [--fs:8.011px] leading-[1.7] tracking-[-1.282px]">
+                  {month}
+                </span>
               </p>
             ))}
           </div>
@@ -270,27 +276,27 @@ export function RoutineCardOne() {
             className="absolute left-[0.03px] top-[0.78px] h-[177.302px] w-[158.998px]"
           />
 
-          <p className="absolute left-[8.83px] top-[4.42px] whitespace-nowrap font-recoleta text-[10px] font-medium leading-[1.5] text-[#191c19]">
+          <p className="absolute left-[8.83px] top-[4.42px] whitespace-nowrap font-recoleta mini [--fs:10px] font-medium leading-[1.5] text-[#191c19]">
             Rahman Trading
           </p>
-          <p className="absolute left-[8.83px] top-[19.88px] whitespace-nowrap font-satoshi text-[5px] leading-[1.5] text-[#73776f]">
+          <p className="absolute left-[8.83px] top-[19.88px] whitespace-nowrap font-satoshi mini [--fs:5px] leading-[1.5] text-[#73776f]">
             Thoughtful goods. Lasting partnerships.
           </p>
 
           <div className="absolute left-1/2 top-[30.35px] h-px w-[142px] -translate-x-1/2 bg-[#063b26]" />
           <div className="absolute left-1/2 top-[148.35px] h-px w-[142px] -translate-x-1/2 bg-[#063b26]" />
 
-          <p className="absolute left-[8.6px] top-[37.35px] whitespace-nowrap font-satoshi text-[8px] leading-[1.5] text-[#73776f]">
+          <p className="absolute left-[8.6px] top-[37.35px] whitespace-nowrap font-satoshi mini [--fs:8px] leading-[1.5] text-[#73776f]">
             DESCRIPTION
           </p>
-          <p className="absolute left-[143.63px] top-[37.45px] -translate-x-full whitespace-nowrap text-right font-satoshi text-[8px] leading-[1.5] text-[#73776f]">
+          <p className="absolute left-[143.63px] top-[37.45px] -translate-x-full whitespace-nowrap text-right font-satoshi mini [--fs:8px] [--o:100%_0] leading-[1.5] text-[#73776f]">
             AMOUNT
           </p>
 
           {INVOICE_ITEMS.map((item) => (
             <div key={item.name}>
               <p
-                className="absolute left-[8.6px] whitespace-nowrap font-satoshi text-[5.467px] font-medium leading-[1.5] text-[#191c19]"
+                className="absolute left-[8.6px] whitespace-nowrap font-satoshi mini [--fs:5.467px] font-medium leading-[1.5] text-[#191c19]"
                 style={{ top: item.nameTop }}
               >
                 {item.name}
@@ -302,7 +308,7 @@ export function RoutineCardOne() {
                 {item.detail}
               </p>
               <p
-                className="absolute -translate-x-full whitespace-nowrap text-right font-satoshi text-[8px] font-medium leading-[1.5] text-[rgba(25,28,25,0.8)]"
+                className="absolute -translate-x-full whitespace-nowrap text-right font-satoshi mini [--fs:8px] [--o:100%_0] font-medium leading-[1.5] text-[rgba(25,28,25,0.8)]"
                 style={{ left: item.amountX, top: item.amountTop }}
               >
                 {item.amount}
@@ -310,16 +316,16 @@ export function RoutineCardOne() {
             </div>
           ))}
 
-          <p className="absolute left-[8.83px] top-[137.36px] whitespace-nowrap font-satoshi text-[5.086px] leading-[1.5] text-[#73776f]">
+          <p className="absolute left-[8.83px] top-[137.36px] whitespace-nowrap font-satoshi mini [--fs:5.086px] leading-[1.5] text-[#73776f]">
             Sales tax (8%)
           </p>
-          <p className="absolute left-[109.8px] top-[137.36px] whitespace-nowrap font-satoshi text-[6px] leading-[1.5] text-[#191c19]">
+          <p className="absolute left-[109.8px] top-[137.36px] whitespace-nowrap font-satoshi mini [--fs:6px] leading-[1.5] text-[#191c19]">
             $494.40
           </p>
-          <p className="absolute left-[8.83px] top-[154.07px] whitespace-nowrap font-satoshi text-[5.548px] font-medium leading-[1.5] text-[#191c19]">
+          <p className="absolute left-[8.83px] top-[154.07px] whitespace-nowrap font-satoshi mini [--fs:5.548px] font-medium leading-[1.5] text-[#191c19]">
             Total (USD)
           </p>
-          <p className="absolute left-[107.8px] top-[151.07px] whitespace-nowrap font-satoshi text-[9.247px] font-medium leading-[1.5] text-[#191c19]">
+          <p className="absolute left-[107.8px] top-[151.07px] whitespace-nowrap font-satoshi mini [--fs:9.247px] font-medium leading-[1.5] text-[#191c19]">
             $6,674.40
           </p>
         </div>
@@ -398,7 +404,7 @@ export function RoutineCardTwo() {
         </p>
 
         <div className="absolute left-0 top-[135.47px] h-[138.245px] w-[296.567px]">
-          <p className="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap font-satoshi text-[11.829px] font-medium leading-[1.5] text-[#191c19]">
+          <p className="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap font-satoshi mini [--fs:11.829px] [--o:50%_0] font-medium leading-[1.5] text-[#191c19]">
             Cash flow
           </p>
 
@@ -432,7 +438,7 @@ export function RoutineCardTwo() {
             {CASH_FLOW_LABELS.map((label) => (
               <p
                 key={label.text}
-                className="absolute top-[92.94px] whitespace-nowrap font-satoshi text-[10.139px] font-medium leading-[1.4] text-[#6b7280]"
+                className="absolute top-[92.94px] whitespace-nowrap font-satoshi mini [--fs:10.139px] font-medium leading-[1.4] text-[#6b7280]"
                 style={{ left: label.left }}
               >
                 {label.text}
@@ -504,7 +510,7 @@ export function RoutineCardThree() {
 
       {/* "3 things this weak" mock — Figma 47:17823 */}
       <div className="absolute left-[732px] top-[141px] h-[269px] w-[239px] overflow-hidden rounded-[9px] bg-[#53a348]">
-        <p className="absolute left-[6px] top-[7px] whitespace-nowrap font-satoshi text-[10px] font-medium leading-[1.31] tracking-[0.1px] text-white">
+        <p className="absolute left-[6px] top-[7px] whitespace-nowrap font-satoshi mini [--fs:10px] font-medium leading-[1.31] tracking-[0.4px] text-white">
           Text Block
         </p>
 
@@ -538,8 +544,10 @@ export function RoutineCardThree() {
                         className="size-[7.043px] shrink-0 rounded-full"
                         style={{ backgroundColor: thing.dot }}
                       />
-                      <p className="whitespace-nowrap font-satoshi text-[9.391px] font-medium leading-[1.7] text-[#18181b]">
-                        {thing.label}
+                      <p className="relative h-[15.96px] w-px">
+                        <span className="mini absolute left-0 top-0 whitespace-nowrap font-satoshi [--fs:9.391px] font-medium leading-[1.7] text-[#18181b]">
+                          {thing.label}
+                        </span>
                       </p>
                     </div>
                     <div className="flex items-center gap-[4.696px]">

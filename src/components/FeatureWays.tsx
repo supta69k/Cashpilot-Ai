@@ -279,7 +279,7 @@ function ChatCard() {
           </div>
 
           <div className="relative h-[68px] w-[300px] overflow-hidden rounded-[4px] border-[0.5px] border-solid border-[#dbdcda]">
-            <p className="absolute left-[16.5px] top-[28.5px] font-satoshi text-[10px] font-light leading-[1.45] text-[#98a2b3]">
+            <p className="absolute left-[16.5px] top-[28.5px] whitespace-nowrap font-satoshi mini [--fs:10px] font-light leading-[1.45] text-[#98a2b3]">
               Make sense of my numbers.
             </p>
           </div>
@@ -343,24 +343,24 @@ function PhoneCard() {
           {/* Conversation */}
           <div className="absolute left-[2.314px] top-[67.125px] h-[203.69px] w-[234.938px] overflow-hidden bg-[#f1f1ef]">
             <div className="absolute left-1/2 top-[21.989px] flex h-[28.933px] w-[153.346px] -translate-x-1/2 items-center justify-center rounded-[5.787px] bg-[#333]">
-              <span className="text-center font-satoshi text-[9.403px] leading-[1.2] tracking-[-0.2893px] text-white">
+              <span className="whitespace-nowrap text-center font-satoshi mini [--fs:9.403px] [--o:50%_0] leading-[1.2] tracking-[-1.157px] text-white">
                 Show me my overdue invoices
               </span>
             </div>
 
             <div className="absolute left-1/2 top-[65.968px] h-[76.384px] w-[207.864px] -translate-x-1/2 rounded-[8.765px] bg-white">
-              <p className="absolute left-[7.51px] top-[11.27px] w-[193px] font-satoshi text-[8.139px] font-medium leading-[1.7] tracking-[-0.2504px] text-[#333]">
+              <p className="absolute left-[7.51px] top-[11.27px] w-[772px] font-satoshi mini [--fs:8.139px] font-medium leading-[1.7] tracking-[-1.002px] text-[#333]">
                 You have 3 overdue invoices totaling $3,321.59.
-                <span className="mt-[0.5px] block">
-                  <span className="inline-block w-[12.2px]">•</span>
+                <span className="mt-[2px] block">
+                  <span className="inline-block w-[48.8px]">•</span>
                   INV-1042 &ndash; $1,458.89 (12 days)
                 </span>
                 <span className="block">
-                  <span className="inline-block w-[12.2px]">•</span>
+                  <span className="inline-block w-[48.8px]">•</span>
                   INV-1076 &ndash; $1,215.07 (8 days)
                 </span>
                 <span className="block">
-                  <span className="inline-block w-[12.2px]">•</span>
+                  <span className="inline-block w-[48.8px]">•</span>
                   INV-1091 &ndash; $647.63 (5 days)
                 </span>
               </p>
@@ -368,12 +368,12 @@ function PhoneCard() {
 
             <div className="absolute left-1/2 top-[153.006px] flex -translate-x-1/2 gap-[12.549px]">
               <span className="flex h-[23.549px] w-[97.885px] items-center justify-center rounded-[3.765px] bg-[#3c88d5]">
-                <span className="whitespace-nowrap font-satoshi text-[9.412px] leading-[1.2] tracking-[-0.3765px] text-white">
+                <span className="whitespace-nowrap font-satoshi mini [--fs:9.412px] [--o:50%_0] leading-[1.2] tracking-[-1.506px] text-white">
                   Prepare reminders
                 </span>
               </span>
               <span className="flex h-[23.549px] w-[97.885px] items-center justify-center rounded-[3.765px] bg-white">
-                <span className="whitespace-nowrap font-satoshi text-[9.412px] leading-[1.2] tracking-[-0.3765px] text-[#191c19]">
+                <span className="whitespace-nowrap font-satoshi mini [--fs:9.412px] [--o:50%_0] leading-[1.2] tracking-[-1.506px] text-[#191c19]">
                   View Invoices
                 </span>
               </span>

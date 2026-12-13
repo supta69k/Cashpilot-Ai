@@ -156,13 +156,13 @@ export default function Routine() {
         <div className="mx-auto mt-10 max-w-[540px] px-4 sm:mt-14 sm:px-6 lg:hidden">
           <div
             data-mobile-deck
-            className="relative h-[424px] w-full overflow-hidden sm:h-[376px]"
+            className="relative h-[502px] w-full overflow-hidden sm:h-[452px]"
           >
             {STEPS.map((step, i) => (
               <div
                 key={step.number}
                 data-step
-                className="absolute left-0 h-[396px] w-full overflow-hidden rounded-[16px] border-4 px-5 py-6 will-change-transform [contain:layout_paint] sm:h-[348px] sm:px-8 sm:py-7"
+                className="absolute left-0 h-[474px] w-full overflow-hidden rounded-[16px] border-4 px-5 py-6 will-change-transform [contain:layout_paint] sm:h-[424px] sm:px-8 sm:py-7"
                 style={{
                   backgroundColor: step.background,
                   borderColor: step.border,
@@ -194,6 +194,7 @@ export default function Routine() {
                     </li>
                   ))}
                 </ol>
+                <MobileArt index={i} />
               </div>
             ))}
           </div>
@@ -214,5 +215,68 @@ export default function Routine() {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Minimal mobile take on each desktop card illustration: white card, one idea, no tiny text. */
+function MobileArt({ index }: { index: number }) {
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-x-5 bottom-5 h-[112px] overflow-hidden rounded-[10px] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.12)] sm:inset-x-8"
+    >
+      {index === 0 && (
+        <div className="flex h-full items-end justify-between gap-4 px-4 pb-3 pt-3">
+          <div className="self-start">
+            <p className="font-satoshi text-[12px] leading-none text-[#98a2b3]">Your cash</p>
+            <p className="mt-1 font-satoshi text-[26px] font-medium leading-none tracking-[-0.5px] text-[#02140d]">
+              204.1K
+            </p>
+          </div>
+          <div className="flex h-full items-end gap-2">
+            <span className="w-7 rounded-[2px] bg-[#333]" style={{ height: '78%' }} />
+            <span className="w-7 rounded-[2px] bg-[#cfff92]" style={{ height: '52%' }} />
+            <span className="w-7 rounded-[2px] bg-[#333]" style={{ height: '62%' }} />
+          </div>
+        </div>
+      )}
+      {index === 1 && (
+        <div className="flex h-full flex-col justify-between px-4 py-3">
+          <div className="flex items-baseline justify-between">
+            <p className="font-satoshi text-[26px] font-medium leading-none text-[#191c19]">$10,000</p>
+            <p className="font-satoshi text-[12px] leading-none text-[#6b7280]">Minimum reserve</p>
+          </div>
+          <svg viewBox="0 0 200 30" className="h-[30px] w-full" preserveAspectRatio="none">
+            <path d="M2 4 L198 26" stroke="#692671" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
+            <path d="M2 18 H198" stroke="#a14295" strokeWidth="1" strokeDasharray="3 4" fill="none" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="h-[8px] w-full overflow-hidden rounded-full bg-[#d2c6d1]">
+            <div className="h-full w-[72%] rounded-full bg-[#a14395]" />
+          </div>
+        </div>
+      )}
+      {index === 2 && (
+        <div className="flex h-full items-center gap-3 px-3">
+          <div className="flex flex-1 flex-col gap-[7px]">
+            {[
+              ['#09df5b', 'Invoice overdue'],
+              ['#fe5b25', 'Receipts missing'],
+              ['#0b0707', 'Payment due Friday'],
+            ].map(([c, label]) => (
+              <span
+                key={label}
+                className="flex items-center gap-2 rounded-[5px] bg-[#f5f1ed] px-2 py-[5px] font-satoshi text-[12px] font-medium leading-none text-[#18181b]"
+              >
+                <i className="size-[7px] shrink-0 rounded-full" style={{ backgroundColor: c }} />
+                {label}
+              </span>
+            ))}
+          </div>
+          <span className="rounded-[9px] bg-[#333] px-3 py-[10px] font-satoshi text-[13px] leading-none text-white">
+            Telegram
+          </span>
+        </div>
+      )}
+    </div>
   )
 }
