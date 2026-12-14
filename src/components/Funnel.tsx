@@ -47,12 +47,13 @@ function bandTopY(x: number) {
   return at(q, lo)
 }
 
+/** Each % marker sits centred in the empty gap between two column lines. */
+const GAP_EDGES = [...GRID_LINES.map((x) => x - 32), 1064]
 const MOBILE_BANDS = BANDS.map((b, i) => {
-  const last = i === BANDS.length - 1
-  const x = last ? 1053 : b.left - 32
-  // The edge rises to the left, so clear it at the label's left end.
-  const edgeX = last ? x - 30 : x
-  return { label: b.label, x: (x / 1064) * 100, y: (bandTopY(edgeX) / 288) * 100 }
+  const center = (GAP_EDGES[i] + GAP_EDGES[i + 1]) / 2
+  // Clear the band's top edge across the label's width (~60 band units each side).
+  const edge = Math.min(bandTopY(Math.max(0, center - 60)), bandTopY(Math.min(1064, center + 60)))
+  return { label: b.label, x: (center / 1064) * 100, y: (edge / 288) * 100 }
 })
 
 /** "Cash-flow Funnel Analytics" — Figma 14:8198 at page (108,4204), 1224×787. */
@@ -258,12 +259,10 @@ export default function Funnel() {
                 decoding="async"
                 className="relative block h-auto w-full will-change-[clip-path]"
               />
-              {MOBILE_BANDS.map((band, i) => (
+              {MOBILE_BANDS.map((band) => (
                 <span
                   key={band.label}
-                  className={`absolute z-10 -translate-y-[calc(100%+4px)] rounded-[3px] bg-[#f7f6f4] px-[3px] py-[2px] font-inter text-[12px] font-medium leading-none text-[#7a7b8f] sm:text-[14px] ${
-                    i === MOBILE_BANDS.length - 1 ? '-translate-x-full' : ''
-                  }`}
+                  className="absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+5px)] whitespace-nowrap font-inter text-[11px] font-medium leading-none text-[#7a7b8f] min-[375px]:text-[12px] sm:text-[14px]"
                   style={{ left: `${band.x}%`, top: `${band.y}%` }}
                 >
                   {band.label}
