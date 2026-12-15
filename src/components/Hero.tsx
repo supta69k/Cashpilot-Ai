@@ -212,7 +212,7 @@ export default function Hero() {
         )}
 
         {/* Hero content — headline top at y=211 inside the card (Figma 14:7970 at y=155 + 56). */}
-        <div className="relative z-10 flex flex-col items-center px-4 pt-[92px] sm:px-6 sm:pt-[132px] lg:px-8 lg:pt-[211px]">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-[128px] sm:px-6 sm:pt-[132px] lg:px-8 lg:pt-[211px]">
           <h1
             ref={headlineRef}
             className="max-w-[658px] text-center font-recoleta text-[clamp(30px,7.5vw,66px)] font-medium leading-[1.08] text-white"
@@ -223,43 +223,50 @@ export default function Hero() {
 
           <p
             ref={descRef}
-            className="mt-[20px] max-w-[787px] text-center font-satoshi text-[clamp(15px,2vw,18px)] leading-[1.5] tracking-[-0.27px] text-white sm:mt-[24px]"
+            className="mt-[22px] max-w-[300px] text-center font-satoshi text-[16px] leading-[1.55] tracking-[-0.2px] text-white/90 sm:mt-[24px] sm:max-w-[787px] sm:text-[clamp(15px,2vw,18px)] sm:leading-[1.5] sm:tracking-[-0.27px] sm:text-white"
           >
-            See what&rsquo;s coming, understand what needs attention, and act with confidence.
-            Your dashboard, AI chat, and Telegram&mdash;all working from the same financial picture.
+            {/* Phones get one short line; the full copy returns from sm up. */}
+            <span className="sm:hidden">See what&rsquo;s coming and act with confidence.</span>
+            <span className="hidden sm:inline">
+              See what&rsquo;s coming, understand what needs attention, and act with confidence.
+              Your dashboard, AI chat, and Telegram&mdash;all working from the same financial picture.
+            </span>
           </p>
 
           <div
             ref={actionsRef}
-            className="mt-[20px] flex w-full flex-col gap-3 sm:mt-[24px] sm:w-auto sm:flex-row sm:gap-[18.5px]"
+            className="mt-[32px] flex w-auto flex-row items-center justify-center gap-2.5 sm:mt-[24px] sm:gap-[18.5px]"
           >
             {/* Primary CTA */}
             <button
               type="button"
               onClick={() => scrollToSection('#dashboard-preview', -40)}
-              className="flex h-[52px] w-full cursor-pointer items-center justify-center gap-[10px] rounded-[10px] bg-[#cbfc58] px-5 transition-colors hover:bg-[#b8e845] sm:w-auto"
+              className="flex h-[44px] w-auto cursor-pointer items-center justify-center gap-[6px] rounded-[10px] bg-[#cbfc58] px-4 transition-colors hover:bg-[#b8e845] sm:h-[52px] sm:gap-[10px] sm:px-5"
             >
-              <span className="font-satoshi text-[16px] leading-[1.7] text-black">
-                Explore the dashboard
+              <span className="whitespace-nowrap font-satoshi text-[15px] leading-[1.7] text-black sm:text-[16px]">
+                <span className="sm:hidden">Explore</span>
+                <span className="hidden sm:inline">Explore the dashboard</span>
               </span>
-              <img src={chevronRight} alt="" decoding="async" className="h-4 w-4" />
+              <img src={chevronRight} alt="" decoding="async" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
 
             {/* Secondary CTA */}
             <button
               type="button"
               onClick={() => scrollToSection('#how-it-works')}
-              className="flex h-[50px] w-full cursor-pointer items-center justify-center rounded-[10px] border border-[rgba(255,255,255,0.46)] bg-[rgba(255,255,255,0.22)] transition-colors hover:bg-[rgba(255,255,255,0.3)] sm:w-[190px]"
+              className="flex h-[44px] w-auto cursor-pointer items-center justify-center rounded-[10px] border border-[rgba(255,255,255,0.46)] bg-[rgba(255,255,255,0.22)] px-4 transition-colors hover:bg-[rgba(255,255,255,0.3)] sm:h-[50px] sm:w-[190px] sm:px-0"
             >
-              <span className="font-satoshi text-[16px] leading-[1.7] text-[#fcfdfb]">
-                See how it works
+              <span className="whitespace-nowrap font-satoshi text-[15px] leading-[1.7] text-[#fcfdfb] sm:text-[16px]">
+                <span className="hidden sm:inline">See </span>
+                <span className="sm:hidden">H</span>
+                <span className="hidden sm:inline">h</span>ow it works
               </span>
             </button>
           </div>
 
           <p
             ref={taglineRef}
-            className="mt-[20px] text-center font-satoshi text-[12px] leading-[1.5] text-[#201e34] sm:mt-[24px]"
+            className="mt-[20px] hidden text-center font-satoshi text-[12px] leading-[1.5] text-[#201e34] sm:mt-[24px] sm:block"
           >
             Clear forecasts · Actionable alerts · You approve the next step
           </p>
@@ -269,7 +276,7 @@ export default function Hero() {
             smoothly off the bottom edge), exact 1200px Figma layout absolutely placed on desktop */}
         <div
           id="dashboard-preview"
-          className="relative z-20 -mb-[52px] mt-8 sm:-mb-[68px] sm:mt-10 lg:absolute lg:inset-x-0 lg:top-[628px] lg:mb-0 lg:mt-0"
+          className="relative z-20 -mb-[52px] mt-[72px] sm:-mb-[68px] sm:mt-10 lg:absolute lg:inset-x-0 lg:top-[628px] lg:mb-0 lg:mt-0"
         >
           <div className="mx-auto w-full max-w-[calc(100%-16px)] min-[390px]:max-w-[calc(100%-24px)] sm:max-w-[calc(100%-40px)] lg:max-w-[min(1200px,calc(100%-48px))]">
             <div ref={dashboardRef}>
